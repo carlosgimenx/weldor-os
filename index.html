@@ -14,15 +14,16 @@
   <header class="topbar"><img src="assets/weldor.png" alt=""><strong>WELDOR // RED IMPERIAL</strong><span>● CONEXIÓN ACTIVA</span></header>
   <main>
     <div id="workstation" class="workstation">
-      <section id="access" class="access panel" aria-labelledby="access-heading">
-        <img class="emblem" src="assets/weldor.png" alt="">
-        <p class="eyebrow">BASE 04 · RED INTERNA</p>
-        <h1 id="access-heading">Terminal auxiliar</h1>
-        <p>Lector de credenciales fuera de servicio.<br>Relevo vigente según el tablón de la Base 04.</p>
-        <form id="login">
-          <label for="key">Contraseña</label>
-          <div class="login-row"><input id="key" type="password" maxlength="64" required autocomplete="off" autocapitalize="off" spellcheck="false"><button>Entrar</button></div>
+      <section id="access" class="access" aria-labelledby="access-heading">
+        <form id="login" class="loginbox">
+          <img class="emblem" src="assets/weldor.png" alt="">
+          <h1 id="access-heading">WELDOR OS</h1>
+          <p class="access-terminal">BASE 04 · RED INTERNA<br>TERMINAL AUXILIAR</p>
+          <p class="access-operator">OPERADOR DESCONOCIDO</p>
+          <input id="key" type="password" aria-label="Contraseña de acceso" placeholder="Contraseña de acceso" maxlength="64" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button>INICIAR SESIÓN</button>
           <p id="login-status" class="status" role="status"></p>
+          <p class="access-clue">Lector de credenciales fuera de servicio.<br>Relevo vigente según el tablón de la Base 04.</p>
         </form>
       </section>
       <section id="desktop" aria-label="Escritorio Weldor OS" hidden>
