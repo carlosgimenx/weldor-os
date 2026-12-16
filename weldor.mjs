@@ -381,7 +381,7 @@ function renderTransmission() {
   const subtitle = node('p', 'El hombre que nunca existió');
   subtitle.style.cssText = 'font-family:Georgia,serif;font-size:clamp(1.2rem,3vw,2rem)';
   const link = node('a', 'Comprar en Amazon');
-  link.href = 'https://www.amazon.es/s?k=R%C3%A9quiem+de+Fuego+y+Ne%C3%B3n+C.+Gimeno';
+  link.href = 'https://www.amazon.es/dp/B0HVX88QZX';
   link.style.cssText = 'display:inline-block;background:#a71925;color:white;padding:1rem 2rem;text-decoration:none;font-weight:bold;margin:1rem 0';
   transmission.replaceChildren(node('p', 'TRANSMISIÓN ABIERTA', 'eyebrow'), title, subtitle, node('p','C. Gimeno'), link);
 }
