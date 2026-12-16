@@ -354,7 +354,7 @@ async function refresh() {
 }
 function showSignup() {
   const privacy = /^https:\/\//.test(config.privacyUrl || '');
-  $('signup').hidden = !state.purgedAt || !privacy || !config.subscriptions || preview || state.subscribed;
+  $('signup').hidden = true;
   if (privacy) $('privacy-link').href = config.privacyUrl;
 }
 function finish() {
@@ -375,29 +375,15 @@ function showEnding(focus = false) {
 }
 function renderTransmission() {
   const transmission = $('transmission');
-  const launch = preview ? state.purgedAt + 3 * 86400000 : Date.parse(config.launchAt);
-  const live = Number.isFinite(launch) && Date.now() >= launch;
-  const bookUrl = /^https:\/\//.test(config.bookUrl || '') ? config.bookUrl : '';
   countdownNode = undefined;
-  if (live) {
-    const title = node('h2', 'Alter Ego');
-    transmission.replaceChildren(node('p', 'TRANSMISIÓN ABIERTA', 'eyebrow'), title);
-    if (bookUrl) {
-      const link = node('a', 'Ver publicación');
-      link.href = bookUrl;
-      transmission.append(link);
-    }
-    return;
-  }
-  transmission.replaceChildren(node('h2', 'Próxima transmisión'));
-  if (!Number.isFinite(launch)) {
-    transmission.append(node('p', 'Fecha de transmisión pendiente.'));
-    return;
-  }
-  countdownNode = node('p', '', 'countdown');
-  countdownNode.setAttribute('aria-live', 'off');
-  transmission.append(countdownNode);
-  tick();
+  const title = node('h2', 'Réquiem de Fuego y Neón');
+  title.style.cssText = 'font-family:Georgia,serif;font-size:clamp(2rem,6vw,4rem);line-height:1.1;color:white';
+  const subtitle = node('p', 'El hombre que nunca existió');
+  subtitle.style.cssText = 'font-family:Georgia,serif;font-size:clamp(1.2rem,3vw,2rem)';
+  const link = node('a', 'Comprar en Amazon');
+  link.href = 'https://www.amazon.es/s?k=R%C3%A9quiem+de+Fuego+y+Ne%C3%B3n+C.+Gimeno';
+  link.style.cssText = 'display:inline-block;background:#a71925;color:white;padding:1rem 2rem;text-decoration:none;font-weight:bold;margin:1rem 0';
+  transmission.replaceChildren(node('p', 'TRANSMISIÓN ABIERTA', 'eyebrow'), title, subtitle, node('p','C. Gimeno'), link);
 }
 function tick() {
   if (!countdownNode) return;
