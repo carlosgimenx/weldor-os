@@ -351,33 +351,72 @@ function showSignup() {
   $('signup').hidden = true;
   if (privacy) $('privacy-link').href = config.privacyUrl;
 }
-function finish() {
-  if (!state.annexSent) return;
+async function finish() {
+  if (!state.annexSent || state.purgedAt) return;
   state.purgedAt ??= Date.now();
   save();
   sync();
+  renderTransmission();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.body.animate) {
+    document.documentElement.style.background = 'black';
+    document.body.inert = true;
+    const shutdown = document.body.animate([
+      { clipPath: 'inset(0)', opacity: 1 },
+      { clipPath: 'inset(49.8% 0)', opacity: .9, offset: .62 },
+      { clipPath: 'inset(49.8% 50%)', opacity: 0 }
+    ], { duration: 850, easing: 'ease-in', fill: 'forwards' });
+    await shutdown.finished.catch(() => {});
+    shutdown.cancel();
+    document.body.inert = false;
+    document.body.animate([{opacity:0},{opacity:1}], {delay:850,duration:1100,fill:'backwards'});
+    const items = $('transmission').children;
+    Array.from(items).forEach((item, i) => {
+      item.animate([{opacity:0},{opacity:1}], {
+        delay: [2200, 2850, 3250, 3500, 4000][i], duration: 1200, fill:'backwards'
+      });
+    });
+    const buy = items[4];
+    buy.inert = true;
+    setTimeout(() => { buy.inert = false; }, 4150);
+  }
   showEnding(true);
 }
 function showEnding(focus = false) {
+  document.body.style.background = 'radial-gradient(ellipse at center, #211116, #050506 75%)';
+  document.querySelectorAll('.topbar,.footer').forEach(bar => bar.hidden = true);
+  $('ending').style.cssText = 'max-width:960px;margin:auto;text-align:center;background:none;border:0;padding:1rem 0';
+  $('end-heading').style.cssText = 'margin:.5rem 0;font-size:1.35rem;outline:none';
   $('workstation').hidden = true;
   $('lock-session').hidden = true;
   $('ending').hidden = false;
   $('preview-note').hidden = !preview;
   showSignup();
   renderTransmission();
-  if (focus) $('end-heading').focus();
+  if (focus) {
+    window.scrollTo(0,0);
+    $('end-heading').focus({preventScroll:true});
+  }
 }
 function renderTransmission() {
   const transmission = $('transmission');
+  if (transmission.childElementCount) return;
+  const photo = new Image(1536,1024);
+  photo.alt = 'Edición física de El hombre que nunca existió';
+  photo.style.cssText = 'width:100%;height:auto;display:block;border-radius:4px;grid-row:1 / 5';
+  photo.onerror = () => { photo.hidden = true; transmission.style.display = 'block'; };
+  photo.src = 'https://cgimeno.com/36F33CC4-3CDE-4F85-9DC0-341E56413C2D.png';
+  transmission.style.cssText = 'display:grid;align-items:center;justify-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem 2rem;margin:2rem auto 0';
   countdownNode = undefined;
   const title = node('h2', 'Réquiem de Fuego y Neón');
-  title.style.cssText = 'font-family:Georgia,serif;font-size:clamp(2rem,6vw,4rem);line-height:1.1;color:white';
+  title.style.cssText = 'margin:0;font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;color:white';
   const subtitle = node('p', 'El hombre que nunca existió');
-  subtitle.style.cssText = 'font-family:Georgia,serif;font-size:clamp(1.2rem,3vw,2rem)';
+  subtitle.style.cssText = 'margin:0;font-family:Georgia,serif;font-size:clamp(1.2rem,3vw,2rem)';
   const link = node('a', 'Comprar en Amazon');
   link.href = 'https://www.amazon.es/dp/B0HVX88QZX';
   link.style.cssText = 'display:inline-block;background:#a71925;color:white;padding:1rem 2rem;text-decoration:none;font-weight:bold;margin:1rem 0';
-  transmission.replaceChildren(node('p', 'TRANSMISIÓN ABIERTA', 'eyebrow'), title, subtitle, node('p','C. Gimeno'), link);
+  const author = node('p','C. Gimeno');
+  author.style.margin = '0';
+  transmission.replaceChildren(photo, title, subtitle, author, link);
 }
 function tick() {
   if (!countdownNode) return;
