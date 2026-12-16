@@ -197,7 +197,7 @@ function classified() {
     updateGiax();
     classified();
   });
-  send.disabled = state.annexSent || !['camera', 'intake'].every(id => state.seen.includes(id));
+  send.disabled = state.annexSent;
   if (state.annexSent) content.append(node('p', 'Anexo enviado. Orden de purga recibida.'));
   else content.append(send);
 }
@@ -227,14 +227,10 @@ function terminal() {
       case 'PRUEBAS':
         results.replaceChildren(...state.seen.filter(id => records[id]).map(id => node('p', records[id][0], 'record')));
         return results.childElementCount ? '' : 'Aún no se han recuperado registros.';
-      case 'CONSULTAR 014':
-        if (!state.seen.includes('trash')) return 'Referencia no indexada en esta sesión.';
-        mark('closure');
+      case 'CONSULTAR 014':        mark('closure');
         results.replaceChildren(node('p', records.closure[1], 'record'));
         return '';
-      case 'CONSULTAR AC-41':
-        if (stage() < 3) return 'Referencia no disponible en esta sesión.';
-        openRecord('receipt');
+      case 'CONSULTAR AC-41':        openRecord('receipt');
         return '';
       case 'PURGA':
         if (!state.annexSent) return 'No hay una orden de purga activa.';
@@ -258,9 +254,7 @@ function updateGiax() {
   dispatch.replaceChildren();
   if (!state.logged || !reports[stage()]) return;
   const report = reports[stage()];
-  form(dispatch, report.fields, 'Enviar a Giax', values => {
-    if (!report.needs.every(id => state.seen.includes(id))) return 'Faltan registros por consultar.';
-    if (!matchesReport(stage(), values)) return 'Los datos no coinciden. Revisa las pruebas.';
+  form(dispatch, report.fields, 'Enviar a Giax', values => {    if (!matchesReport(stage(), values)) return 'Los datos no coinciden. Revisa las pruebas.';
     state.reports.push(values.map(normalize));
     save();
     updateGiax();
